@@ -84,7 +84,7 @@ impl PyGameState {
             .inner
             .resolve_showdown()
             .map_err(PyValueError::new_err)?;
-        serde_json::to_string(&result).map_err(PyValueError::new_err)
+        serde_json::to_string(&result).map_err(|e| PyValueError::new_err(e.to_string()))
     }
 
     fn player_view(&self, player_id: usize) -> PyResult<String> {
@@ -92,7 +92,7 @@ impl PyGameState {
             .inner
             .player_view(player_id)
             .map_err(PyValueError::new_err)?;
-        serde_json::to_string(&view).map_err(PyValueError::new_err)
+        serde_json::to_string(&view).map_err(|e| PyValueError::new_err(e.to_string()))
     }
 
     fn game_winner(&self) -> Option<usize> {
